@@ -1,0 +1,344 @@
+/* Projeto Guarda-Chuva — site styles.
+   The text is set in black on paper; the source layer (note numbers and
+   the short citations in the margin) is set in editor's blue pencil. */
+
+:root {
+  --paper: #fcfcfb;
+  --ink: #000;
+  --muted: #5d5d5d;
+  --pencil: #2a5298;
+  --pencil-wash: #2a529817;
+  --rule: #dadad7;
+  --serif: "Charter", "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  --sans: "Seravek", "Gill Sans Nova", Ubuntu, Calibri, "DejaVu Sans", sans-serif;
+  --measure: 35rem;
+  --gutter: 16rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1b1b1a;
+    --ink: #ececea;
+    --muted: #a9a9a5;
+    --pencil: #8fb0e8;
+    --pencil-wash: #8fb0e826;
+    --rule: #3a3a38;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 112.5%;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (min-width: 62rem) {
+  html {
+    font-size: 118.75%;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  line-height: 1.6;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #2a529833;
+}
+
+a {
+  color: var(--pencil);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--pencil);
+  outline-offset: 2px;
+}
+
+.skip {
+  position: absolute;
+  left: -999rem;
+}
+
+.skip:focus {
+  left: 1rem;
+  top: 1rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--paper);
+  font-family: var(--sans);
+}
+
+/* Page frame: one reading column, with a right-hand margin kept free
+   for the sources on wide screens. */
+
+.frame {
+  max-width: calc(var(--measure) + var(--gutter) + 2.5rem);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 1.5rem;
+  padding-top: 1.5rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.site-name {
+  color: var(--ink);
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-name:hover {
+  text-decoration: underline;
+}
+
+.site-nav {
+  display: flex;
+  gap: 1.25rem;
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+}
+
+.site-nav a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  text-decoration: underline;
+}
+
+main {
+  padding-bottom: 2rem;
+}
+
+/* Type */
+
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 700;
+  line-height: 1.2;
+  max-width: var(--measure);
+}
+
+h1 {
+  font-size: 2.375rem;
+  line-height: 1.12;
+  margin: 2.75rem 0 0.75rem;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: 1.5rem;
+  margin: 2.75rem 0 0.75rem;
+}
+
+h3 {
+  font-size: 1.375rem;
+  margin: 0 0 0.25rem;
+}
+
+@media (max-width: 30rem) {
+  h1 {
+    font-size: 1.875rem;
+  }
+}
+
+p {
+  max-width: var(--measure);
+  margin: 0 0 1rem;
+}
+
+.lede {
+  font-size: 1.1875rem;
+  line-height: 1.55;
+}
+
+.byline {
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  color: var(--muted);
+  margin-bottom: 1.75rem;
+}
+
+/* Home */
+
+.premise {
+  font-size: 1.1875rem;
+  line-height: 1.55;
+}
+
+.teaser {
+  margin-top: 1.25rem;
+}
+
+.teaser + .teaser {
+  margin-top: 2.5rem;
+}
+
+.teaser h3 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.teaser h3 a:hover {
+  text-decoration: underline;
+}
+
+.teaser .byline {
+  margin-bottom: 0.9rem;
+}
+
+/* The source layer */
+
+sup.ref {
+  font-family: var(--sans);
+  font-size: 0.72em;
+  line-height: 0;
+  vertical-align: super;
+  white-space: nowrap;
+}
+
+sup.ref a {
+  padding: 0 0.08em;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+sup.ref a:hover,
+sup.ref a:focus-visible {
+  text-decoration: underline;
+}
+
+.mcite {
+  display: none;
+}
+
+@media (min-width: 62rem) {
+  .mcite {
+    display: block;
+    float: right;
+    clear: right;
+    width: calc(var(--gutter) - 2.5rem);
+    margin-top: 0.3rem;
+    margin-right: calc(-1 * var(--gutter));
+    margin-bottom: 0.6rem;
+    font-family: var(--sans);
+    font-size: 0.8125rem;
+    font-weight: normal;
+    line-height: 1.35;
+    color: var(--pencil);
+  }
+
+  .mcite b {
+    font-weight: 600;
+    margin-right: 0.3em;
+  }
+}
+
+.notes-heading {
+  margin-top: 3.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+
+ol.notes {
+  max-width: var(--measure);
+  margin: 0;
+  padding-left: 2.25rem;
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+ol.notes li {
+  margin-bottom: 0.65rem;
+  padding: 0.15rem 0.3rem;
+  scroll-margin-top: 1.5rem;
+}
+
+ol.notes li::marker {
+  color: var(--pencil);
+  font-weight: 600;
+}
+
+ol.notes li:target {
+  background: var(--pencil-wash);
+}
+
+.back {
+  margin-left: 0.3em;
+  text-decoration: none;
+}
+
+.provenance {
+  margin-top: 2rem;
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.preview {
+  max-width: var(--measure);
+  margin: 1.5rem 0 0;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--pencil);
+  color: var(--pencil);
+  font-family: var(--sans);
+  font-size: 0.875rem;
+}
+
+.site-footer {
+  margin-top: 3rem;
+  padding-top: 1.25rem;
+  padding-bottom: 3rem;
+  border-top: 1px solid var(--rule);
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.site-footer p {
+  max-width: var(--measure);
+}
+
+@media print {
+  .skip,
+  .site-nav,
+  .preview,
+  .mcite {
+    display: none;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  a {
+    color: inherit;
+  }
+}
